@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Stone Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1 class="title">🪨📄✂️ Stone Paper Scissors</h1>
+
+    <div class="scoreboard">
+      <p>👤 You: <span id="user-score">0</span></p>
+      <p>💻 Computer: <span id="computer-score">0</span></p>
+    </div>
+
+    <div class="buttons">
+      <button class="btn" data-choice="stone">🪨 Stone</button>
+      <button class="btn" data-choice="paper">📄 Paper</button>
+      <button class="btn" data-choice="scissors">✂️ Scissors</button>
+    </div>
+
+    <div class="result-box">
+      <p id="user-choice">You chose: -</p>
+      <p id="computer-choice">Computer chose: -</p>
+      <h2 id="result">Result: -</h2>
+    </div>
+
+    <button class="reset-btn">🔁 Reset Game</button>
+  </div>
+
+  <audio id="win-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8db7d3d83b.mp3?filename=success-fanfare-trumpets-6185.mp3"></audio>
+  <audio id="lose-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5942eae2f2.mp3?filename=error-126627.mp3"></audio>
+  <audio id="click-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0cf0a6cc8f.mp3?filename=button-click-140881.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
