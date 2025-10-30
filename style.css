@@ -5,10 +5,13 @@ body {
   color: #fff;
   font-family: 'Orbitron', sans-serif;
   display: flex;
-  justify-content: center;
+  flex-direction: column; /* place nav at top and content below */
   align-items: center;
-  height: 100vh;
+  justify-content: flex-start;
+  min-height: 100vh;
   margin: 0;
+  padding-top: 80px; /* reserve space for fixed top nav */
+  box-sizing: border-box;
 }
 
 .game-container {
@@ -102,3 +105,100 @@ body {
   color: #000;
   box-shadow: 0 0 20px #ff00ff;
 }
+
+/* Auth modal styles */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  display: none; /* hidden by default; shown when script sets display to 'flex' */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000; /* above the fixed nav */
+}
+.auth-card {
+  background: rgba(5,5,10,0.95);
+  border: 1px solid #00fff2;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 30px #00fff2;
+  position: relative; /* allow close button positioning */
+}
+.auth-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: rgba(255,255,255,0.03);
+  color: #fff;
+}
+.auth-actions { display:flex; gap:8px; justify-content:center; margin-top:8px }
+.auth-btn {
+  background: #00fff2;
+  color: #000;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.auth-ghost {
+  background: transparent;
+  border: 1px dashed #fff;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.auth-note { font-size:12px; color:#aaa; margin-top:8px }
+.auth-tabs { display:flex; gap:8px; justify-content:center; margin-bottom:6px }
+.tab { background:transparent; border:1px solid #555; color:#aaa; padding:6px 10px; border-radius:6px; cursor:pointer }
+.tab.active { background:#00fff2; color:#000; border-color:#00fff2 }
+
+/* Close button */
+.auth-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.auth-close:hover { background: rgba(255,255,255,0.06); color:#ffcccc }
+
+/* User bar */
+.user-bar { display:flex; gap:10px; justify-content:center; align-items:center; margin-top:10px }
+.small-logout { background:transparent; border:1px solid #ff00ff; color:#ff00ff; padding:4px 8px; border-radius:6px; cursor:pointer }
+
+/* Make modal hidden by default if script hides it */
+#auth-modal[style*="display: none"] { display: none; }
+
+/* Top nav styles */
+.top-nav {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  box-sizing: border-box;
+  background: rgba(5,5,10,0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  z-index: 1000;
+}
+.top-nav .title { margin: 0; font-size: 20px }
+.nav-right { display:flex; gap:12px; align-items:center }
+.nav-actions { display:flex; gap:8px }
+.nav-btn { background:transparent; border:1px solid #00fff2; color:#00fff2; padding:6px 10px; border-radius:8px; cursor:pointer }
+.nav-btn.ghost { border-style:dashed }
+
