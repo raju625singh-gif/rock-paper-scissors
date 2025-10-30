@@ -7,8 +7,67 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Auth modal: login / signup / guest -->
+  <div id="auth-modal" class="auth-modal">
+    <div class="auth-card">
+      <button id="auth-close" class="auth-close" aria-label="Close">&times;</button>
+      <h2 id="auth-title">Welcome</h2>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab active">Login</button>
+        <button id="tab-signup" class="tab">Sign up</button>
+      </div>
+
+      <form id="auth-form">
+        <input id="auth-username" type="text" placeholder="Username" required autocomplete="username" />
+        <input id="auth-password" type="password" placeholder="Password" required autocomplete="current-password" />
+        <div class="auth-actions">
+          <button id="auth-submit" type="submit" class="auth-btn">Continue</button>
+          <button id="guest-btn" type="button" class="auth-ghost">Play as Guest</button>
+        </div>
+      </form>
+
+      <p class="auth-note">Your account is stored locally in your browser (demo only).</p>
+    </div>
+  </div>
+
+  <!-- Online play modal -->
+  <div id="online-modal" class="auth-modal">
+    <div class="auth-card">
+      <button id="online-close" class="auth-close" aria-label="Close">&times;</button>
+      <h2>Play Online</h2>
+      <p>Discover other players and enter matchmaking.</p>
+      <div style="margin:8px 0">
+        <button id="find-match-btn" class="auth-btn">Find Match</button>
+        <button id="cancel-match-btn" class="auth-ghost">Cancel</button>
+      </div>
+      <div id="online-status" style="font-size:13px;color:#aaa;margin-top:6px">Not connected</div>
+      <div id="online-players" style="margin-top:12px; text-align:left; max-height:140px; overflow:auto"></div>
+      <p class="auth-note">Matches are created by a lightweight demo matchmaking server (run locally).</p>
+    </div>
+  </div>
+
+  <!-- Top navigation -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <h1 class="title">🪨📄✂️ Stone Paper Scissors</h1>
+    </div>
+    <div class="nav-right">
+      <div class="nav-actions">
+        <button id="nav-login-btn" class="nav-btn">Login</button>
+        <button id="nav-signup-btn" class="nav-btn">Sign up</button>
+        <button id="nav-guest-btn" class="nav-btn ghost">Play as Guest</button>
+        <button id="nav-online-btn" class="nav-btn online">Play Online</button>
+      </div>
+      <div class="user-bar" id="user-bar" aria-live="polite">
+        <span id="current-user">Not signed in</span>
+        <button id="logout-btn" class="small-logout" style="display:none">Logout</button>
+      </div>
+    </div>
+  </nav>
+
   <div class="game-container">
-    <h1 class="title">🪨📄✂️ Stone Paper Scissors</h1>
+    
 
     <div class="scoreboard">
       <p>👤 You: <span id="user-score">0</span></p>
@@ -35,5 +94,7 @@
   <audio id="click-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0cf0a6cc8f.mp3?filename=button-click-140881.mp3"></audio>
 
   <script src="script.js"></script>
+  <!-- Socket.IO client (used when you run the local server) -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 </body>
 </html>
